@@ -5,7 +5,8 @@ LABEL org.opencontainers.image.source="https://github.com/ich777/docker-steamcmd
 
 RUN dpkg --add-architecture i386 && \
 	apt-get update && \
-	apt-get -y install --no-install-recommends lib32gcc-s1 lib32stdc++6 libtinfo5:i386 && \
+	apt-get -y install --no-install-recommends lib32gcc-s1 lib32stdc++6 libtinfo6:i386 && \
+	ln -sf /usr/lib/i386-linux-gnu/libtinfo.so.6 /usr/lib/i386-linux-gnu/libtinfo.so.5 && \
 	rm -rf /var/lib/apt/lists/*
 
 ENV DATA_DIR="/serverdata"
