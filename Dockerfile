@@ -8,7 +8,7 @@ RUN apt-get update && \
 	rm -rf /var/lib/apt/lists/*
 
 # Fix for Pavlov not liking linked libc++.so
-RUN cp /usr/lib/llvm-14/lib/libc++.so.1.0 /usr/lib/x86_64-linux-gnu/libc++.so
+RUN cp "$(find /usr/lib -name 'libc++.so.1.0*' | head -n1)" /usr/lib/x86_64-linux-gnu/libc++.so
 
 ENV DATA_DIR="/serverdata"
 ENV STEAMCMD_DIR="${DATA_DIR}/steamcmd"
